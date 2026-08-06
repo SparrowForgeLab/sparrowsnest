@@ -1,0 +1,235 @@
+@media (max-width: 600px) {
+    .mobile-only {
+        display: block !important;
+    }
+
+    .desktop-only {
+        display: none !important;
+    }
+
+    header {
+        padding: 4.5rem 12px 1.8rem 12px;
+        gap: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .header-top-left {
+        top: 1.2rem;
+        left: 12px;
+    }
+
+    .header-top-right {
+        top: 1.2rem;
+        right: 12px;
+    }
+
+    #hamburger-menu-btn {
+        display: block !important;
+        font-size: 1.8rem;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        padding: 0.4rem;
+        z-index: 1001;
+    }
+
+    .search-area {
+        width: 100%;
+        order: 2;
+    }
+
+    .search-container {
+        max-width: 100%;
+        justify-content: center;
+    }
+
+    .search-container select {
+        display: none;
+    }
+
+    #search-input {
+        padding: 0.8rem 1rem;
+        text-align: center;
+    }
+
+    /* Force 1 Column and add side margins */
+    .columns-outer-container {
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    .columns-outer-container[data-cols] .column {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Hide Desktop Features */
+    .daily-side,
+    .dock-container,
+    .support-link {
+        display: none !important;
+    }
+
+    /* Mobile settings specific */
+    .mobile-settings-logo {
+        display: flex !important;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .mobile-settings-logo img {
+        height: 30px;
+    }
+
+    .mobile-support-box {
+        margin-top: 2rem;
+        text-align: center;
+    }
+
+    .settings-modal {
+        width: 94%;
+        max-width: 94%;
+        margin: 1.5rem auto;
+        height: auto;
+        max-height: 90vh;
+        border-radius: 24px;
+        overflow-y: auto;
+        display: block;
+    }
+
+    .settings-scroll-area {
+        height: auto;
+        max-height: none;
+        padding: 0 1rem;
+        overflow: visible;
+    }
+
+    .modal-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.8rem;
+        padding-bottom: 1rem;
+    }
+
+    .btn-tutorial-trigger {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .section-title {
+        padding-left: 0.2rem;
+    }
+
+    .input-group select {
+        width: 100%;
+        padding-left: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .data-actions-grid {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 1.5rem;
+    }
+
+    .data-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .btn-group-vertical {
+        width: 100%;
+    }
+
+    .btn-group-vertical button {
+        width: 100% !important;
+        margin-bottom: 0.8rem;
+    }
+
+    .input-group input {
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Fix range slider specifically */
+    input[type="range"] {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 1rem 0;
+    }
+
+    .settings-footer {
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+
+    .settings-footer a img {
+        max-width: 130px;
+        height: auto;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .modal-actions button {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* --- Slide-in Add Tab --- */
+.slide-add-tab {
+    position: fixed;
+    right: -170px;
+    /* Shows only the + button on edge */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-add-tab.active {
+    right: 0;
+}
+
+.add-tab-touch {
+    display: flex;
+    align-items: center;
+    background: var(--accent-color);
+    color: #0f172a;
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px 0 0 20px;
+    cursor: pointer;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.2s;
+}
+
+.add-tab-touch:hover {
+    background: #e59a20;
+    /* Slightly darker orange */
+}
+
+.add-tab-icon {
+    font-size: 1.6rem;
+    margin-right: 0.8rem;
+    width: 24px;
+    text-align: center;
+    display: inline-block;
+}
+
+.add-tab-label {
+    white-space: nowrap;
+    font-size: 0.95rem;
+    padding-right: 0.5rem;
+}

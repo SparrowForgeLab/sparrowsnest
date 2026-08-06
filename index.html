@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- Primary SEO -->
+    <title>Sparrow's Nest | Your Premium Personal Dashboard</title>
+    <meta name="description"
+        content="A beautiful, lightning-fast, and fully customizable personal dashboard. Organize your favorite links with dynamic tabs, search bangs, custom backgrounds, and a built-in scratchpad.">
+    <meta name="keywords"
+        content="dashboard, personal homepage, startpage, bookmarks, sparrowforge, sparrowsnest, productivity, organizer, search bangs, web tools">
+    <meta name="author" content="SparrowForgeLab">
+    <link rel="canonical" href="https://nest.sparrowforgelab.com/">
+    <meta name="theme-color" content="#3b82f6">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nest.sparrowforgelab.com/">
+    <meta property="og:title" content="Sparrow's Nest | The Ultimate Power-User Dashboard">
+    <meta property="og:description"
+        content="Organize your digital life with a beautiful, lightweight dashboard featuring dynamic folder tabs, search bangs, and a floating scratchpad.">
+    <meta property="og:image" content="https://nest.sparrowforgelab.com/assets/social-preview.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nest.sparrowforgelab.com/">
+    <meta property="twitter:title" content="Sparrow's Nest | The Ultimate Power-User Dashboard">
+    <meta property="twitter:description"
+        content="Organize your digital life with a beautiful, lightweight dashboard featuring dynamic folder tabs, search bangs, and a floating scratchpad.">
+    <meta property="twitter:image" content="https://nest.sparrowforgelab.com/assets/social-preview.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css?v=2.1">
+    <script defer src="https://analytics.sparrowforgelab.com/script.js"
+        data-website-id="3b4614b3-0b68-49dd-a306-6c93120ab33f"></script>
+</head>
+
+<body>
+    <!-- Action Menu (Context Menu for Bookmarks) -->
+    <div id="action-menu-overlay" class="modal-overlay hidden"
+        style="background: transparent; backdrop-filter: none; z-index: 3000;">
+        <div id="action-menu" class="action-menu">
+            <button id="menu-move-top-btn" class="menu-item">
+                <span>⬆️</span> Move to Top
+            </button>
+            <button id="menu-edit-btn" class="menu-item">
+                <span>✏️</span> Edit Bookmark
+            </button>
+            <button id="menu-delete-btn" class="menu-item delete">
+                <span>🗑️</span> Delete Bookmark
+            </button>
+        </div>
+    </div>
+    <div class="glass-background"></div>
+
+    <!-- Top Tabs Container -->
+    <div id="top-tabs-container" class="top-tabs-wrapper">
+        <!-- Tabs injected here -->
+    </div>
+
+    <header>
+        <div class="header-top-left">
+            <button id="hamburger-menu-btn" class="icon-button mobile-only" title="Menu">☰</button>
+        </div>
+
+        <div class="header-top-right">
+            <button id="scratchpad-toggle" class="icon-button desktop-only" style="display: none;" title="Scratchpad">📝</button>
+            <button id="add-bookmark-btn" class="icon-button desktop-only" title="Add Bookmark">+</button>
+            <button id="open-settings-btn" class="icon-button desktop-only" title="Settings">⚙️</button>
+        </div>
+
+
+        <div class="header-actions">
+            <div id="daily-left" class="daily-side">
+                <!-- Daily bookmarks left -->
+            </div>
+            <div class="search-area">
+                <div id="clock-widget" class="clock-widget hidden">
+                    <div id="clock-time"></div>
+                    <div id="clock-date"></div>
+                </div>
+                <div class="search-container">
+                    <select id="search-engine-select" class="search-engine-select">
+                        <option value="google">Google</option>
+                        <option value="bing">Bing</option>
+                        <option value="duckduckgo">DuckDuckGo</option>
+                        <option value="brave">Brave</option>
+                    </select>
+                    <input type="text" id="search-input" placeholder="Search...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <div id="daily-right" class="daily-side">
+                <!-- Daily bookmarks right -->
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="columns-outer-container" class="columns-outer-container" data-cols="4">
+            <div id="columns-container" class="columns-container">
+                <!-- Columns will be injected here for drag and drop -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for adding bookmarks -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">Add New Bookmark</h2>
+            <form id="add-bookmark-form">
+                <input type="hidden" id="edit-col-index" value="">
+                <input type="hidden" id="edit-bm-index" value="">
+                <div class="input-group">
+                    <label for="bookmark-name">Name</label>
+                    <input type="text" id="bookmark-name" placeholder="e.g. My Website">
+                </div>
+                <div class="input-group">
+                    <label for="bookmark-url">URL</label>
+                    <input type="url" id="bookmark-url" placeholder="https://example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="bookmark-icon">Icon (Emoji or URL)</label>
+                    <input type="text" id="bookmark-icon" placeholder="✨ or https://...">
+                    <div class="icon-resources">
+                        <a href="https://getemoji.com/" target="_blank" class="resource-link">📋 Get Emoji</a>
+                        <a href="https://selfh.st/icons/" target="_blank" class="resource-link">🔗 Selfh.st Icons</a>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" id="add-bookmark-btn-final" class="btn-primary">Add</button>
+                    <button type="button" id="add-another-btn" class="btn-primary"
+                        style="background: var(--text-secondary); color: #0f172a;">Add Another</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-overlay" class="modal-overlay hidden">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <div class="logo mobile-only mobile-settings-logo">
+                    <img src="assets/sparrowicon.png" alt="Sparrow Logo">
+                    <span class="logo-text">Sparrow's Nest</span>
+                </div>
+                <button id="launch-tutorial-btn" class="btn-tutorial-trigger mobile-only">✨ View Tutorial</button>
+                <h2 class="desktop-only">Settings & Preferences</h2>
+                <button id="launch-tutorial-btn-desktop" class="btn-tutorial-trigger desktop-only">✨ View
+                    Tutorial</button>
+            </div>
+
+            <div class="settings-scroll-area">
+                <section class="settings-section mobile-only">
+                    <h3 class="section-title">Profile Switcher</h3>
+                    <div class="input-group">
+                        <label>Active Profile</label>
+                        <select id="mobile-profile-switcher">
+                            <!-- Options will be injected by JS -->
+                        </select>
+                    </div>
+                </section>
+                <section class="settings-section desktop-only">
+                    <h3 class="section-title">Tabs Manager</h3>
+                    <div id="tabs-manager-list" class="tabs-manager-list">
+                        <!-- Tab editors injected here -->
+                    </div>
+                    <button id="add-new-tab-btn" class="btn-secondary" style="margin-top: 1rem;">+ Add New Tab</button>
+                    <p class="help-text" style="margin-top: 0.5rem;">Tabs appear at the top left of your screen. The active tab dictates the dashboard's accent color.</p>
+                </section>
+                
+                <section class="settings-section desktop-only">
+                    <h3 class="section-title">General</h3>
+                    <div class="input-group">
+                        <label>Search Engine</label>
+                        <select id="setting-search-engine">
+                            <option value="google">Google</option>
+                            <option value="bing">Bing</option>
+                            <option value="duckduckgo">DuckDuckGo</option>
+                            <option value="brave">Brave</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Private Profile Password</label>
+                        <input type="password" id="setting-password" placeholder="Leave empty for 'nest'...">
+                    </div>
+                    <div class="info-box">
+                        <strong>💡 Pro-Tip: Make it your Homepage</strong>
+                        <p>For the best experience, set <code>sparrowforgelab.com/nest/</code> as your browser's startup
+                            page.</p>
+                    </div>
+                </section>
+
+                <section class="settings-section desktop-only">
+                    <h3 class="section-title">Dashboard Layout</h3>
+                    <div class="settings-grid">
+                        <div class="input-group">
+                            <label>Default Columns</label>
+                            <select id="setting-columns">
+                                <option value="1">1 Column</option>
+                                <option value="2">2 Columns</option>
+                                <option value="3">3 Columns</option>
+                                <option value="4">4 Columns</option>
+                                <option value="5">5 Columns</option>
+                                <option value="6">6 Columns</option>
+                                <option value="8">8 Columns</option>
+                                <option value="10">10 Columns</option>
+                                <option value="12">12 Columns</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Layout Style</label>
+                            <select id="setting-layout-style">
+                                <option value="relaxed">Relaxed</option>
+                                <option value="normal">Normal</option>
+                                <option value="compact">Compact</option>
+                            </select>
+                        </div>
+                        <div class="input-group-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-split-rows">
+                                <span class="slider-toggle"></span>
+                                Split into 2 Rows
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="input-group-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-show-daily" checked>
+                                <span class="slider-toggle"></span>
+                                Show Daily Links
+                            </label>
+                        </div>
+                        <div class="input-group-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-show-dock" checked>
+                                <span class="slider-toggle"></span>
+                                Show Dock
+                            </label>
+                        </div>
+                        <div class="input-group-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-show-clock">
+                                <span class="slider-toggle"></span>
+                                Show Clock <span class="new-tag" data-date="2026-03-18">New!</span>
+                            </label>
+                        </div>
+                        <div class="input-group-row">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-show-scratchpad">
+                                <span class="slider-toggle"></span>
+                                Show Scratchpad <span class="new-tag" data-date="2026-03-18">New!</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <h3 class="section-title">Appearance</h3>
+                    <div class="settings-grid">
+                        <div class="input-group">
+                            <label>Base Font Size</label>
+                            <input type="range" id="setting-font-size" min="12" max="20" value="16"
+                                class="desktop-only">
+                            <select id="setting-font-size-mobile" class="mobile-only">
+                                <option value="12">Small (12px)</option>
+                                <option value="14">Compact (14px)</option>
+                                <option value="16">Normal (16px)</option>
+                                <option value="18">Large (18px)</option>
+                                <option value="20">Extra Large (20px)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Background Image URL <span class="new-tag" data-date="2026-03-18">New!</span></label>
+                            <input type="url" id="setting-bg-image" placeholder="Leave blank for gradient...">
+                            <small class="help-text" style="display:block; margin-top:0.3rem;">Find beautiful free wallpapers on <a href="https://unsplash.com/t/wallpapers" target="_blank" style="color: var(--brand-accent); text-decoration: underline;">Unsplash</a>. Just right-click an image and "Copy Image Address".</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section desktop-only">
+                    <h3 class="section-title">Shortcut Editors</h3>
+                    <div class="daily-editor">
+                        <h4>Daily Links (Left & Right)</h4>
+                        <p class="help-text">Tip: Use emojis or image URLs as icons. <a href="https://getemoji.com"
+                                target="_blank">Get Emojis</a></p>
+                        <div id="daily-left-list" class="daily-list"></div>
+                        <button id="add-daily-left" class="btn-secondary">+ Add Left</button>
+                        <div id="daily-right-list" class="daily-list" style="margin-top: 1rem;"></div>
+                        <button id="add-daily-right" class="btn-secondary">+ Add Right</button>
+                    </div>
+                    <div class="daily-editor" style="margin-top: 2rem;">
+                        <h4>Persistent Dock</h4>
+                        <div id="dock-links-list" class="daily-list"></div>
+                        <button id="add-dock-link" class="btn-secondary">+ Add to Dock</button>
+                    </div>
+                </section>
+
+                <section class="settings-section desktop-only">
+                    <h3 class="section-title">Bulk Import & Data</h3>
+                    <div class="input-group">
+                        <label>Bulk Add URL List (One per line)</label>
+                        <textarea id="bulk-urls-input" rows="4"
+                            placeholder="https://google.com&#10;https://github.com"></textarea>
+                    </div>
+                    <button id="bulk-add-btn" class="btn-primary" style="width: auto; padding: 0.6rem 1.5rem;">Import
+                        List</button>
+
+                    <div class="data-actions-grid" style="margin-top: 2rem;">
+                        <div class="data-card">
+                            <h4>Backups</h4>
+                            <div class="btn-group-vertical">
+                                <button id="export-data-btn" class="btn-secondary">Export JSON</button>
+                                <button id="import-data-trigger-btn" class="btn-secondary">Import JSON</button>
+                                <input type="file" id="import-data-input" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+                        <div class="data-card">
+                            <h4>Migration</h4>
+                            <button id="import-html-trigger-btn" class="btn-secondary">Import bookmarks.html</button>
+                            <input type="file" id="import-html-input" accept=".html" style="display: none;">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-section mobile-only">
+                    <h3 class="section-title">Backups</h3>
+                    <div class="data-actions-grid">
+                        <div class="data-card">
+                            <p class="help-text">Export your setup as a JSON file or restore from a previous backup.</p>
+                            <div class="btn-group-vertical">
+                                <button id="export-btn-mobile" class="btn-secondary">📤 Export Backup</button>
+                                <button id="import-btn-mobile" class="btn-secondary">📥 Restore Backup</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="info-box mobile-only mobile-support-box">
+                    <strong>Support Sparrow's Nest</strong>
+                    <p>If you love the app, consider supporting the developer.</p>
+                    <a href="https://buymeacoffee.com/sparrowforgelab" target="_blank" class="btn-secondary"
+                        style="margin-top: 1rem; text-decoration: none; text-align: center; display: block;">☕ BUY ME A
+                        NEURON</a>
+                </div>
+                <section class="settings-section">
+                    <h3 class="section-title">Changelog & Updates</h3>
+                    <div class="changelog-box" style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 1rem; max-height: 200px; overflow-y: auto;">
+                        <div class="changelog-item" style="margin-bottom: 1rem;">
+                            <strong>v2.1 (March 18, 2026)</strong>
+                            <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                                <li>Added Dynamic Folder Tabs with custom colors and passwords.</li>
+                                <li>Added Search Bangs (!g, !b, !yt, !w) for instant search routing.</li>
+                                <li>Added a floating, draggable Scratchpad for quick notes.</li>
+                                <li>Added an Interactive Clock widget.</li>
+                                <li>Added Custom Background URL support.</li>
+                                <li>Added global keyboard shortcuts (/, Esc, Alt+1-9).</li>
+                                <li>Added "Move to Top" right-click action for bookmarks.</li>
+                                <li>Revamped tutorial and mobile responsiveness.</li>
+                            </ul>
+                        </div>
+                        <div class="changelog-item">
+                            <strong>v2.0</strong>
+                            <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                                <li>Introduced Layout Styles (Relaxed, Normal, Compact).</li>
+                                <li>Added Split-Row column capabilities.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="modal-actions">
+                <button id="close-settings-btn" class="btn-primary">Done</button>
+            </div>
+
+            <div class="settings-footer">
+                <span>Created by</span>
+                <a href="https://sparrowforgelab.com" target="_blank" class="brand-link">
+                    <img src="https://sparrowforgelab.com/assets/graphics/SparrowForgeTextLogo.png"
+                        alt="SparrowForgeLab">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Dedicated Tutorial Modal -->
+    <div id="tutorial-overlay" class="modal-overlay hidden">
+        <div class="modal-content tutorial-modal">
+            <div class="tutorial-header">
+                <img src="assets/sparrowicon.png" alt="Sparrow">
+                <h2>Master Your Sparrow's Nest</h2>
+            </div>
+
+            <div class="tutorial-scroll-area">
+                <section class="tutorial-part">
+                    <h3>🪶 Welcome Home</h3>
+                    <p>Sparrow's Nest is your high-density command center. Everything is designed to be one click away.
+                    </p>
+                </section>
+
+                <div class="tutorial-grid">
+                    <div class="tutorial-card">
+                        <div class="card-icon">🗂️</div>
+                        <h4>Dynamic Tabs</h4>
+                        <p>Organize links into beautifully colored folder tabs at the top of your screen. Password-protect them in settings.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">💥</div>
+                        <h4>Search Bangs</h4>
+                        <p>Prefix any search with <code>!g</code>, <code>!b</code>, <code>!yt</code>, or <code>!w</code> to instantly search Google, Bing, YouTube, or Wikipedia flawlessly.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">⌨️</div>
+                        <h4>Power Shortcuts</h4>
+                        <p>Press <code>/</code> to focus the search bar, <code>Esc</code> to close windows, and <code>Alt + 1-9</code> to quickly open pinned dock links.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">📝</div>
+                        <h4>Sticky Scratchpad</h4>
+                        <p>Enable the scratchpad in settings to drag a persistent, auto-saving sticky note anywhere on your screen.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">🎨</div>
+                        <h4>Visual Customization</h4>
+                        <p>Paste any image URL in settings for a custom background. Choose between Relaxed, Normal, or Compact text layouts.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">🏗️</div>
+                        <h4>The Layout</h4>
+                        <p>Go up to <strong>12 columns</strong> for extreme link density. Use <strong>Split
+                                Rows</strong> in settings to stack them for better reach.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">🔄</div>
+                        <h4>Drag & Move</h4>
+                        <p>Drag bookmarks directly between columns, or right-click to instantly <strong>Move to Top</strong>. Grab a <strong>Column Header</strong> to reorder your entire dashboard.</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="card-icon">⚓</div>
+                        <h4>Persistent Dock</h4>
+                        <p>Drag any bookmark to the bottom of the screen to pin it to the Dock. It stays there
+                            across all of your custom profiles.</p>
+                    </div>
+                </div>
+
+                <div class="info-box accent">
+                    <h4>🚀 Make it Official</h4>
+                    <p>To get the most out of Sparrow's Nest, set <strong>sparrowforgelab.com/nest/</strong> as your
+                        browser's <strong>Home Page</strong> and <strong>New Tab</strong> page.</p>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="close-tutorial-btn" class="btn-primary">Got it, let's go!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dock Container -->
+    <div id="dock-container" class="dock-container">
+        <div class="dock-inner" id="dock-inner">
+            <!-- Dock icons will be injected here -->
+        </div>
+    </div>
+
+    </footer>
+
+    <!-- Support Link -->
+    <a href="https://buymeacoffee.com/sparrowforgelab" target="_blank" class="support-link" title="Buy Me A NEURON">
+        <svg class="curved-text" viewBox="0 0 100 100">
+            <path id="textPath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+            <text>
+                <textPath href="#textPath" startOffset="50%" text-anchor="middle">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BUY ME A NEURON
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    BUY ME A NEURON</textPath>
+            </text>
+        </svg>
+        <img src="assets/sparrowcoin.png" alt="Buy Me A NEURON">
+    </a>
+
+    <!-- Slide-in Add Tab -->
+    <div id="add-tab-container" class="slide-add-tab">
+        <div class="add-tab-touch" id="add-tab-trigger">
+            <span class="add-tab-icon">+</span>
+            <span class="add-tab-label">Add New Bookmark</span>
+        </div>
+    </div>
+
+    <!-- Scratchpad Widget -->
+    <div id="scratchpad-widget" class="scratchpad-container hidden">
+        <div class="scratchpad-header drag-handle">
+            <span>Scratchpad</span>
+            <button id="scratchpad-close-btn" class="icon-button" style="font-size:1.2rem; padding: 0 0.2rem;" title="Close">×</button>
+        </div>
+        <textarea id="scratchpad-textarea" placeholder="Jot something down..."></textarea>
+    </div>
+
+    <script src="main.js?v=2.1"></script>
+</body>
+
+</html>
